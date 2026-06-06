@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark px-3 shadow">
+    <span class="navbar-brand fw-bold">Interview Simulator</span>
+
+    <div>
+        <a href="/dashboard" class="btn btn-outline-light btn-sm me-2">Home</a>
+        <a href="/history" class="btn btn-outline-light btn-sm me-2">History</a>
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</nav>
+
+
+<div class="container text-center mt-5">
+   <h1 class="mb-4">{{ greeting }}, {{ user }} 👋</h1>
+
+    <div class="card p-4 shadow">
+        <a href="/interview" class="btn btn-success btn-lg mb-3">Start Interview 🚀</a>
+        <a href="/history" class="btn btn-info btn-lg mb-3">View Performance 📊</a>
+        <a href="/logout" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+<footer class="text-center mt-5 mb-3 text-muted">
+    <small>© 2026 Interview Simulator | Developed by Amruta Sartape</small>
+</footer>
+
+</body>
+</html>

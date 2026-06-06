@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: Arial;
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-3 shadow">
+    <span class="navbar-brand fw-bold">Interview Simulator</span>
+
+    <div>
+        <a href="/dashboard" class="btn btn-outline-light btn-sm me-2">Home</a>
+        <a href="/history" class="btn btn-outline-light btn-sm me-2">History</a>
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <div class="card shadow p-5 text-center">
+
+        <h2 class="mb-4">Interview Analysis 📊</h2>
+
+        <h1 class="text-success mb-3">
+            {{ score }}/20
+        </h1>
+
+        <h4 class="mb-3">{{ feedback }}</h4>
+
+        <div class="row mt-4">
+
+            <div class="col-md-4">
+                <div class="card p-3 shadow-sm">
+                    <h5>Level</h5>
+                    <h3>{{ level }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-3 shadow-sm">
+                    <h5>Word Count</h5>
+                    <h3>{{ word_count }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-3 shadow-sm">
+                    <h5>Confidence Score</h5>
+                    <h3>{{ confidence_score }}</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-5">
+
+            <h5>Detected Professional Keywords</h5>
+
+            {% for word in matched_keywords %}
+
+                <span class="badge bg-primary m-1 p-2">
+                    {{ word }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="/interview" class="btn btn-primary mt-5">
+            Try Another Question
+        </a>
+
+    </div>
+
+</div>
+
+<footer class="text-center mt-5 mb-3 text-muted">
+    <small>© 2026 Interview Simulator</small>
+</footer>
+
+</body>
+</html>

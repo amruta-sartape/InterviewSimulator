@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .card {
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Admin Dashboard 👨‍💻</h2>
+
+        <a href="/admin_logout" class="btn btn-danger">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- 🔥 ADD QUESTION -->
+    <div class="card shadow p-4 mb-4">
+
+        <h4>Add Interview Question ➕</h4>
+
+        <form action="/add_question" method="POST">
+
+            <input type="text"
+                   name="question"
+                   class="form-control mb-3"
+                   placeholder="Enter Interview Question"
+                   required>
+
+            <textarea
+                name="answer"
+                class="form-control mb-3"
+                rows="4"
+                placeholder="Enter Correct Answer"
+                required></textarea>
+
+            <button type="submit" class="btn btn-primary">
+                Add Question
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- 🔥 STATS -->
+    <div class="row mb-4">
+
+        <div class="col-md-6">
+            <div class="card p-3 shadow text-center">
+                <h5>Total Users</h5>
+                <h2>{{ users|length }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 shadow text-center">
+                <h5>Total Attempts</h5>
+                <h2>{{ results|length }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🔥 QUESTIONS TABLE -->
+    <div class="card shadow p-3 mb-4">
+
+        <h5>Interview Questions</h5>
+
+        <table class="table table-bordered mt-3">
+
+            <tr>
+                <th>ID</th>
+                <th>Question</th>
+                <th>Correct Answer</th>
+                <th>Action</th>
+            </tr>
+
+            {% for q in questions %}
+
+            <tr>
+                <td>{{ q.id }}</td>
+                <td>{{ q.question }}</td>
+                <td>{{ q.answer }}</td>
+                <td>
+                    <a href="/delete_question/{{ q.id }}"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- 🔥 USERS TABLE -->
+    <div class="card shadow p-3 mb-4">
+
+        <h5>Users</h5>
+
+        <table class="table table-bordered mt-3">
+
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+            </tr>
+
+            {% for u in users %}
+
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- 🔥 RESULTS TABLE -->
+    <div class="card shadow p-3">
+
+        <h5>Results</h5>
+
+        <table class="table table-bordered mt-3">
+
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Score</th>
+            </tr>
+
+            {% for r in results %}
+
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.username }}</td>
+                <td>{{ r.score }}/20</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

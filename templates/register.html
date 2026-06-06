@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #232526, #414345);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .card {
+            border-radius: 12px;
+        }
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #414345;
+        }
+        .logo {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-lg p-4" style="width: 380px;">
+
+        <div class="text-center mb-4">
+            <h4 class="logo">Interview Simulator</h4>
+            <small class="text-muted">Create your account</small>
+        </div>
+
+        <form method="POST">
+            <label class="mb-1">Username</label>
+            <input type="text" name="username" class="form-control mb-3" required>
+
+            <label class="mb-1">Password</label>
+            <div class="input-group mb-2">
+                <input type="password" id="password" name="password" class="form-control" required>
+                <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()">👁</button>
+            </div>
+
+            <!-- Strength -->
+            <div id="strengthText" class="mb-3 small"></div>
+
+            <button class="btn btn-dark w-100">Register</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <small>Already have account? <a href="/login">Login</a></small>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    var pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+document.getElementById("password").addEventListener("input", function() {
+    let pass = this.value;
+    let text = document.getElementById("strengthText");
+
+    if (pass.length < 5) {
+        text.innerHTML = "Weak password";
+        text.style.color = "red";
+    } else if (pass.length < 8) {
+        text.innerHTML = "Medium strength";
+        text.style.color = "orange";
+    } else {
+        text.innerHTML = "Strong password";
+        text.style.color = "green";
+    }
+});
+</script>
+
+</body>
+</html>
